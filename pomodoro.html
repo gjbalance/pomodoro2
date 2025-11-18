@@ -5,13 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>miniPomo</title>
     <style>
-        :root {
-            --theme-color: #FFFFFF;
-            --theme-hover: #E5E5E5;
-        }
-
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -21,16 +16,12 @@
             margin: 0;
             color: white;
             transition: all 0.3s;
-            overflow: hidden;
+            overflow-y: hidden;
         }
 
         body.light {
             background-color: #FFFFFF;
             color: #37352F;
-        }
-
-        body.white-theme.light .progress {
-            background: #555555 !important;
         }
 
         .container {
@@ -42,28 +33,26 @@
             margin: 10px;
             background-color: #191919;
             transition: background-color 0.3s;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            overflow-y: hidden;
         }
 
         .light .container {
             background-color: #FFFFFF;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
 
         .timer-tabs {
             display: flex;
             justify-content: center;
-            gap: 20px;
             margin-bottom: 20px;
         }
 
         .timer-tab {
-            padding: 8px 20px;
-            border-radius: 30px;
+            padding: 8px 16px;
+            margin: 0 5px;
+            border-radius: 20px;
             cursor: pointer;
             transition: all 0.3s;
             font-size: 14px;
-            font-weight: 500;
             color: white;
         }
 
@@ -85,13 +74,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
-            margin: 20px 0;
+            gap: 10px;
+            margin: 20px 0 0 0;
         }
 
         .timer {
-            font-size: clamp(60px, 18vw, 100px);
-            font-weight: 600;
+            font-size: clamp(48px, 15vw, 72px);
+            font-weight: bold;
             color: var(--theme-color);
         }
 
@@ -100,26 +89,36 @@
         }
 
         .timer-btn {
-            background: transparent;
+            background: #191919;
             border: none;
-            font-size: 32px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
             color: white;
             cursor: pointer;
-            width: 50px;
-            height: 50px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 50%;
             transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+            position: relative;
+            top: 0;
         }
 
         .light .timer-btn {
+            background: #FFFFFF;
             color: #37352F;
         }
 
         .timer-btn:hover {
-            background: rgba(255,255,255,0.1);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .timer-btn:active,
+        .timer-btn.pressed {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) inset;
+            top: 2px;
         }
 
         .timer-btn.hidden {
@@ -127,10 +126,9 @@
         }
 
         .pomo-marks {
-            font-size: 24px;
+            font-size: 16px;
             color: var(--theme-color);
-            margin: 10px 0;
-            letter-spacing: 5px;
+            margin: 5px 0;
         }
 
         .light .pomo-marks {
@@ -140,7 +138,7 @@
         .total-work-time {
             font-size: 16px;
             color: var(--theme-color);
-            margin: 10px 0;
+            margin: 0 0 10px 0;
         }
 
         .light .total-work-time {
@@ -150,20 +148,20 @@
         .today-work {
             font-size: 14px;
             color: #999;
-            margin: 10px 0;
+            margin-bottom: 20px;
         }
 
         .progress-bar {
             width: calc(100% - 80px);
-            height: 8px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 4px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
             overflow: hidden;
-            margin: 20px auto;
+            margin: 0 auto 20px auto;
         }
 
         .light .progress-bar {
-            background: #E5E5E5;
+            background: #D3D3D3;
         }
 
         .progress {
@@ -173,65 +171,77 @@
             transition: width 1s linear;
         }
 
+        .light.white-theme .progress {
+            background: #555555 !important;
+        }
+
         .control-section {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 30px;
-            margin-top: 30px;
+            gap: 10px;
+            margin-top: 20px;
             position: relative;
         }
 
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+
         .buttons button {
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            background: var(--theme-color);
+            padding: 10px;
             border: none;
+            border-radius: 20px;
+            background: var(--theme-color);
+            color: white;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
             transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+            position: relative;
+            top: 0;
             display: flex;
             align-items: center;
             justify-content: center;
+            width: 50px;
+            height: 40px;
+        }
+
+        .buttons button.white-text {
+            color: #37352F;
         }
 
         .buttons button:hover {
             background: var(--theme-hover);
-            transform: scale(1.05);
+        }
+
+        .buttons button:active,
+        .buttons button.pressed {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) inset;
+            top: 2px;
         }
 
         .buttons button svg {
-            width: 32px;
-            height: 32px;
-            fill: white;
-        }
-
-        .light .buttons button svg {
-            fill: #37352F;
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
         }
 
         .settings-tab {
-            position: absolute;
-            top: -60px;
-            right: 10px;
-            width: 40px;
-            height: 40px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50%;
+            padding: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-        }
-
-        .light .settings-tab {
-            background: rgba(0,0,0,0.1);
+            transition: all 0.3s;
         }
 
         .settings-tab svg {
-            width: 24px;
-            height: 24px;
+            width: 20px;
+            height: 20px;
             fill: white;
             transition: transform 0.3s ease;
         }
@@ -246,82 +256,127 @@
 
         .settings-content {
             position: absolute;
-            top: 100%;
+            top: calc(100% + 5px);
             left: 50%;
             transform: translateX(-50%);
-            margin-top: 10px;
-            padding: 20px;
-            background: rgba(255,255,255,0.95);
-            border-radius: 20px;
-            width: 90%;
-            max-width: 350px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            width: 200px;
+            z-index: 10;
             opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 100;
-        }
-
-        .light .settings-content {
-            background: rgba(0,0,0,0.9);
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.3s ease-out, max-height 0.3s ease-out;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
         }
 
         .settings-content.active {
             opacity: 1;
-            visibility: visible;
-            top: calc(100% + 20px);
+            max-height: 350px;
+        }
+
+        .light .settings-content {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
         }
 
         .color-options {
             display: flex;
-            gap: 15px;
+            gap: 10px;
             justify-content: center;
-            margin: 15px 0;
+            margin: 10px 0;
         }
 
         .color-option {
-            width: 40px;
-            height: 40px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             cursor: pointer;
-            border: 3px solid transparent;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border: 2px solid transparent;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
             transition: all 0.2s;
         }
 
         .color-option:hover {
-            transform: scale(1.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         .color-option.selected {
-            border-color: #000;
-            box-shadow: 0 0 0 3px white, 0 4px 8px rgba(0,0,0,0.4);
+            border-color: white;
         }
 
         .light .color-option.selected {
-            border-color: #FFF;
+            border-color: #37352F;
         }
 
-        .toggle-row {
+        .theme-toggle, .sound-toggle {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin: 15px 0;
-            color: #333;
+            margin: 10px 0;
         }
 
-        .light .toggle-row {
-            color: #CCC;
+        .volume-control {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .volume-control label {
+            margin-bottom: 5px;
+        }
+
+        .volume-control svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .light .volume-control svg {
+            fill: #37352F;
+        }
+
+        .volume-control input[type="range"] {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            outline: none;
+            transition: background 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .volume-control input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 15px;
+            height: 15px;
+            background: var(--theme-color);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .volume-control input[type="range"]::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            background: var(--theme-color);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .light .volume-control input[type="range"] {
+            background: #D3D3D3;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         .toggle-switch {
             position: relative;
-            width: 60px;
-            height: 30px;
-            background: #CCC;
-            border-radius: 30px;
-            cursor: pointer;
-            transition: 0.3s;
+            display: inline-block;
+            width: 50px;
+            height: 25px;
         }
 
         .toggle-switch input {
@@ -336,81 +391,82 @@
             left: 0;
             right: 0;
             bottom: 0;
-            border-radius: 30px;
-            transition: 0.3s;
+            background-color: #ccc;
+            border-radius: 25px;
+            transition: all 0.3s;
+            cursor: pointer;
         }
 
         .toggle-slider:before {
             position: absolute;
             content: "";
-            height: 26px;
-            width: 26px;
+            height: 21px;
+            width: 21px;
             left: 2px;
             bottom: 2px;
-            background: white;
+            background-color: white;
             border-radius: 50%;
-            transition: 0.3s;
+            transition: all 0.3s;
         }
 
-        input:checked + .toggle-slider {
-            background: #34C759;
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: #34C759;
         }
 
-        input:checked + .toggle-slider:before {
-            transform: translateX(30px);
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(25px);
         }
 
-        .volume-control {
-            margin: 20px 0;
-            color: #333;
+        .light .toggle-slider {
+            background-color: #A9A9A9;
         }
 
-        .light .volume-control {
-            color: #CCC;
-        }
-
-        .volume-control input[type="range"] {
+        .theme-toggle label, .sound-toggle label {
+            display: flex;
+            justify-content: space-between;
             width: 100%;
-            height: 8px;
-            border-radius: 5px;
-            background: #DDD;
-            outline: none;
-            -webkit-appearance: none;
-        }
-
-        .volume-control input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: var(--theme-color);
             cursor: pointer;
         }
 
         .reset-default {
-            margin-top: 20px;
-            padding: 12px 20px;
+            margin-top: 10px;
+            padding: 5px 10px;
             background: var(--theme-color);
             color: white;
             border: none;
-            border-radius: 30px;
+            border-radius: 5px;
             cursor: pointer;
-            font-size: 16px;
-            transition: 0.2s;
+            transition: all 0.2s;
+        }
+
+        .reset-default:hover {
+            background: var(--theme-hover);
         }
 
         .light .reset-default {
             color: #37352F;
         }
 
-        .reset-default:hover {
-            opacity: 0.9;
+        .light .reset-default.non-white {
+            color: #FFFFFF;
+        }
+
+        .reset-default.dark-gray {
+            color: #555555;
         }
 
         .version-info {
-            margin-top: 20px;
             font-size: 10px;
             color: #A9A9A9;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 98%;
+                padding: 8px;
+            }
         }
     </style>
 </head>
@@ -427,7 +483,7 @@
         </div>
         <div class="pomo-marks"></div>
         <div class="total-work-time"></div>
-        <div class="today-work">Today: 0 min</div>
+        <div class="today-work"></div>
         <div class="progress-bar">
             <div class="progress"></div>
         </div>
@@ -439,7 +495,7 @@
             </div>
             <div class="buttons">
                 <button id="start">
-                    <svg viewBox="0 0 24 24">
+                    <svg viewBox="0 0 24 24" class="start-icon">
                         <path d="M8 5v14l11-7z"/>
                     </svg>
                 </button>
@@ -449,160 +505,270 @@
                     </svg>
                 </button>
             </div>
-        </div>
-        <div class="settings-content">
-            <div class="color-options">
-                <div class="color-option selected" data-color="#FFFFFF" style="background:#FFFFFF"></div>
-                <div class="color-option" data-color="#ba4949" style="background:#ba4949"></div>
-                <div class="color-option" data-color="#38858a" style="background:#38858a"></div>
-                <div class="color-option" data-color="#397097" style="background:#397097"></div>
+            <div class="settings-content">
+                <div class="color-options">
+                    <div class="color-option selected" data-color="#FFFFFF" style="background: #FFFFFF;"></div>
+                    <div class="color-option" data-color="#ba4949" style="background: #ba4949;"></div>
+                    <div class="color-option" data-color="#38858a" style="background: #38858a;"></div>
+                    <div class="color-option" data-color="#397097" style="background: #397097;"></div>
+                </div>
+                <div class="theme-toggle">
+                    <label for="theme">
+                        Light Theme
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="theme">
+                            <span class="toggle-slider"></span>
+                        </div>
+                    </label>
+                </div>
+                <div class="sound-toggle">
+                    <label for="sound">
+                        Sound
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="sound" checked>
+                            <span class="toggle-slider"></span>
+                        </div>
+                    </label>
+                </div>
+                <div class="volume-control">
+                    <label for="volume">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                        </svg>
+                    </label>
+                    <input type="range" id="volume" min="0" max="1" step="0.1" value="0.1">
+                </div>
+                <button class="reset-default">Time Reset</button>
+                <div class="version-info">miniPomo Version 1.0.3 Created by Matsu_K</div>
             </div>
-            <div class="theme-toggle">
-                <span>Light Theme</span>
-                <label class="toggle-switch">
-                    <input type="checkbox" id="theme">
-                    <span class="toggle-slider"></span>
-                </label>
-            </div>
-            <div class="sound-toggle">
-                <span>Sound</span>
-                <label class="toggle-switch">
-                    <input type="checkbox" id="sound" checked>
-                    <span class="toggle-slider"></span>
-                </label>
-            </div>
-            <div class="volume-control">
-                <span><svg viewBox="0 0 24 24" style="width:20px;height:20px;vertical-align:middle"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg> Volume</span>
-                <input type="range" id="volume" min="0" max="1" step="0.1" value="0.1">
-            </div>
-            <button class="reset-default">Time Reset</button>
-            <div class="version-info">miniPomo Version 1.0.3 Created by Matsu_K</div>
         </div>
     </div>
 
     <script>
-        // 要素取得
-        const elements = {
-            timer: document.querySelector('.timer'),
-            pomoMarks: document.querySelector('.pomo-marks'),
-            totalWorkTime: document.querySelector('.total-work-time'),
-            todayWork: document.querySelector('.today-work'),
-            progress: document.querySelector('.progress'),
-            startBtn: document.getElementById('start'),
-            resetBtn: document.getElementById('reset'),
-            timerTabs: document.querySelectorAll('.timer-tab'),
-            decreaseBtn: document.querySelector('.timer-btn.decrease'),
-            increaseBtn: document.querySelector('.timer-btn.increase'),
-            settingsTab: document.querySelector('.settings-tab'),
-            settingsContent: document.querySelector('.settings-content'),
-            themeCheckbox: document.getElementById('theme'),
-            soundCheckbox: document.getElementById('sound'),
-            volumeSlider: document.getElementById('volume'),
-            resetDefaultBtn: document.querySelector('.reset-default'),
-            colorOptions: document.querySelectorAll('.color-option')
+        // localStorageキー
+        const STORAGE_KEY = 'miniPomoData';
+
+        // データ構造
+        const defaultData = {
+            times: { pomodoro: 25 * 60, rest: 5 * 60 },
+            currentType: 'pomodoro',
+            timeLeft: 25 * 60,
+            totalTime: 25 * 60,
+            totalWorkTime: 0,
+            themeColor: '#FFFFFF',
+            isLight: false,
+            isSoundEnabled: true,
+            volume: 0.1,
+            dailyRecords: {} // { "2025-11-18": 1500, ... } 秒単位
         };
 
+        // データ読み込み
+        let data = { ...defaultData };
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            data = { ...defaultData, ...JSON.parse(saved) };
+            // 古いデータ構造の互換性確保
+            if (!data.dailyRecords) data.dailyRecords = {};
+        }
+
+        // 今日の日付文字列
+        const today = new Date().toISOString().slice(0, 10);
+
+        // 要素取得
+        const timerDisplay = document.querySelector('.timer');
+        const pomoMarksDisplay = document.querySelector('.pomo-marks');
+        const totalWorkTimeDisplay = document.querySelector('.total-work-time');
+        const todayWorkDisplay = document.querySelector('.today-work');
+        const startBtn = document.getElementById('start');
+        const resetBtn = document.getElementById('reset');
+        const timerTabs = document.querySelectorAll('.timer-tab');
+        const progress = document.querySelector('.progress');
+        const themeCheckbox = document.getElementById('theme');
+        const soundCheckbox = document.getElementById('sound');
+        const volumeSlider = document.getElementById('volume');
+        const settingsTab = document.querySelector('.settings-tab');
+        const settingsContent = document.querySelector('.settings-content');
+        const colorOptions = document.querySelectorAll('.color-option');
+        const decreaseBtn = document.querySelector('.timer-btn.decrease');
+        const increaseBtn = document.querySelector('.timer-btn.increase');
+        const resetDefaultBtn = document.querySelector('.reset-default');
+
         // 状態
-        let timeLeft = 25 * 60;
-        let totalTime = 25 * 60;
+        let timeLeft = data.timeLeft;
+        let totalTime = data.totalTime;
         let timerId = null;
         let isRunning = false;
-        let currentType = 'pomodoro';
-        let totalWorkTime = 0;
-        let isSoundEnabled = true;
-        let volume = 0.1;
+        let currentType = data.currentType;
+        let totalWorkTime = data.totalWorkTime;
 
-        const defaultTimes = { pomodoro: 25 * 60, rest: 5 * 60 };
-        let times = { ...defaultTimes };
+        // SVGアイコン
+        const startIcon = '<svg viewBox="0 0 24 24" class="start-icon"><path d="M8 5v14l11-7z"/></svg>';
+        const pauseIcon = '<svg viewBox="0 0 24 24" class="pause-icon"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
 
-        // AudioContext
-        let audioContext;
-        function initAudio() {
-            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        // 初期テーマ適用
+        document.documentElement.style.setProperty('--theme-color', data.themeColor);
+        document.documentElement.style.setProperty('--theme-hover', darkenColor(data.themeColor, 0.1));
+        if (data.isLight) document.body.classList.add('light');
+        themeCheckbox.checked = data.isLight;
+        soundCheckbox.checked = data.isSoundEnabled;
+        volumeSlider.value = data.volume;
+        volume = data.volume;
+        isSoundEnabled = data.isSoundEnabled;
+
+        // 今日の作業時間表示
+        function updateTodayWork() {
+            const todayMinutes = Math.floor((data.dailyRecords[today] || 0) / 60);
+            todayWorkDisplay.textContent = `Today: ${todayMinutes} min`;
         }
 
-        function playBeep(freq, dur, type = 'triangle') {
-            if (!isSoundEnabled || !audioContext) return;
-            const osc = audioContext.createOscillator();
-            const gain = audioContext.createGain();
-            osc.type = type;
-            osc.frequency.value = freq;
-            gain.gain.value = volume;
-            osc.connect(gain);
-            gain.connect(audioContext.destination);
-            osc.start();
-            osc.stop(audioContext.currentTime + dur);
+        // データ保存
+        function saveData() {
+            const saveObj = {
+                times,
+                currentType,
+                timeLeft,
+                totalTime,
+                totalWorkTime,
+                themeColor: getComputedStyle(document.documentElement).getPropertyValue('--theme-color').trim(),
+                isLight: document.body.classList.contains('light'),
+                isSoundEnabled,
+                volume,
+                dailyRecords: data.dailyRecords
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saveObj));
         }
 
-        function playClick() { playBeep(150, 0.08); }
+        // ポモドーロ完了時に今日の記録を更新
+        function addTodayWork(seconds) {
+            if (!data.dailyRecords[today]) data.dailyRecords[today] = 0;
+            data.dailyRecords[today] += seconds;
+            updateTodayWork();
+            saveData();
+        }
+
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playBeep(frequency, duration, type = 'sine', volumeLevel = volume) {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            oscillator.frequency.value = frequency;
+            oscillator.type = type;
+            gainNode.gain.value = volumeLevel;
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+
+        function playClick() {
+            if (isSoundEnabled) {
+                playBeep(150, 0.08, 'triangle', volume);
+            }
+        }
+
         function playEndBeep() {
-            playBeep(300, 0.2);
-            setTimeout(() => playBeep(250, 0.2), 250);
-            setTimeout(() => playBeep(200, 0.3), 500);
+            if (isSoundEnabled) {
+                playBeep(300, 0.2, 'sine', volume);
+                setTimeout(() => playBeep(250, 0.2, 'sine', volume * 0.8), 250);
+                setTimeout(() => playBeep(200, 0.3, 'sine', volume * 0.6), 500);
+            }
         }
 
-        // 初回タッチでAudioContext解除
-        document.addEventListener('touchstart', () => initAudio(), { once: true });
-        document.addEventListener('click', () => initAudio(), { once: true });
+        function unlockAudioContext() {
+            if (audioContext.state === 'suspended') audioContext.resume();
+        }
+        document.addEventListener('touchstart', unlockAudioContext, { once: true });
+        document.addEventListener('click', unlockAudioContext, { once: true });
 
-        // 更新関数
+        document.addEventListener('gesturestart', e => e.preventDefault());
+        document.addEventListener('gesturechange', e => e.preventDefault());
+        document.addEventListener('gestureend', e => e.preventDefault());
+        document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+        document.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+
         function updateDisplay() {
-            const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-            const s = String(timeLeft % 60).padStart(2, '0');
-            elements.timer.textContent = `${m}:${s}`;
-
-            const percent = ((totalTime - timeLeft) / totalTime) * 100;
-            elements.progress.style.width = percent + '%';
-
-            const totalMins = Math.floor(totalWorkTime / 60);
-            const pomoCount = Math.floor(totalMins / 25);
-            elements.pomoMarks.textContent = '⚫'.repeat(pomoCount);
-            elements.totalWorkTime.textContent = totalMins < 60 
-                ? `Total ${totalMins} minutes` 
-                : `Total ${(totalMins / 60).toFixed(1)} hours`;
-
-            const todayMins = Math.floor((JSON.parse(localStorage.getItem('miniPomoData') || '{}').dailyRecords?.[new Date().toISOString().slice(0,10)] || 0) / 60);
-            elements.todayWork.textContent = `Today: ${todayMins} min`;
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            updateProgress();
+            updateTotalWorkTime();
         }
 
-        // タイマー制御
-        function toggleTimerButtons(show) {
-            elements.decreaseBtn.classList.toggle('hidden', !show);
-            elements.increaseBtn.classList.toggle('hidden', !show);
+        function updateProgress() {
+            const percentage = ((totalTime - timeLeft) / totalTime) * 100;
+            progress.style.width = `${percentage}%`;
         }
 
-        function switchTab(type) {
-            elements.timerTabs.forEach(t => t.classList.remove('active'));
-            document.querySelector(`[data-type="${type}"]`).classList.add('active');
-            currentType = type;
-            timeLeft = times[type];
-            totalTime = times[type];
-            updateDisplay();
+        function updateTotalWorkTime() {
+            const totalMinutes = totalWorkTime / 60;
+            const pomoCount = Math.floor(totalMinutes / 25);
+            if (totalMinutes < 25) {
+                pomoMarksDisplay.textContent = '';
+                totalWorkTimeDisplay.textContent = '';
+            } else {
+                pomoMarksDisplay.textContent = '⚫︎'.repeat(pomoCount);
+                if (totalMinutes < 60) {
+                    totalWorkTimeDisplay.textContent = `Total ${Math.floor(totalMinutes)} minutes`;
+                } else {
+                    const totalHours = (totalMinutes / 60).toFixed(1);
+                    totalWorkTimeDisplay.textContent = `Total ${totalHours} hours`;
+                }
+            }
+            updateTodayWork();
+        }
+
+        function toggleTimerButtons(hidden) {
+            decreaseBtn.classList.toggle('hidden', hidden);
+            increaseBtn.classList.toggle('hidden', hidden);
+        }
+
+        function switchTab(newType) {
+            timerTabs.forEach(tab => tab.classList.remove('active'));
+            const newTab = Array.from(timerTabs).find(tab => tab.dataset.type === newType);
+            if (newTab) {
+                newTab.classList.add('active');
+                currentType = newType;
+                timeLeft = times[currentType];
+                totalTime = times[currentType];
+                updateDisplay();
+                saveData();
+            }
         }
 
         function startTimer() {
             playClick();
             if (!isRunning) {
                 isRunning = true;
-                elements.startBtn.innerHTML = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
-                toggleTimerButtons(false);
+                startBtn.innerHTML = pauseIcon;
+                startBtn.classList.add('pressed');
+                toggleTimerButtons(true);
                 timerId = setInterval(() => {
                     timeLeft--;
-                    if (currentType === 'pomodoro') totalWorkTime++;
+                    if (currentType === 'pomodoro') {
+                        totalWorkTime++;
+                    }
                     updateDisplay();
                     if (timeLeft <= 0) {
                         clearInterval(timerId);
                         playEndBeep();
-                        switchTab(currentType === 'pomodoro' ? 'rest' : 'pomodoro');
+                        showNotification(currentType);
+                        addTodayWork(times[currentType]); // 完了した時間を今日の記録に追加
+                        if (currentType === 'pomodoro') {
+                            switchTab('rest');
+                        } else {
+                            switchTab('pomodoro');
+                        }
                         resetTimer();
                     }
                 }, 1000);
             } else {
                 clearInterval(timerId);
                 isRunning = false;
-                elements.startBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-                toggleTimerButtons(true);
+                startBtn.innerHTML = startIcon;
+                startBtn.classList.remove('pressed');
+                toggleTimerButtons(false);
             }
+            saveData();
         }
 
         function resetTimer() {
@@ -612,38 +778,141 @@
             totalTime = times[currentType];
             updateDisplay();
             isRunning = false;
-            elements.startBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-            toggleTimerButtons(true);
+            startBtn.innerHTML = startIcon;
+            startBtn.classList.remove('pressed');
+            toggleTimerButtons(false);
+            saveData();
         }
 
-        function adjustTime(delta) {
+        function adjustTime(minutes) {
             if (!isRunning) {
                 playClick();
-                const newTime = Math.max(5 * 60, times[currentType] + delta * 60);
+                const newTime = Math.max(5 * 60, times[currentType] + minutes * 60);
                 times[currentType] = newTime;
                 timeLeft = newTime;
                 totalTime = newTime;
                 updateDisplay();
+                saveData();
             }
         }
 
-        // イベント
-        elements.startBtn.addEventListener('click', startTimer);
-        elements.resetBtn.addEventListener('click', resetTimer);
-        elements.decreaseBtn.addEventListener('click', () => adjustTime(-5));
-        elements.increaseBtn.addEventListener('click', () => adjustTime(5));
-        elements.timerTabs.forEach(tab => {
+        function resetToDefault() {
+            times = { ...defaultTimes };
+            timeLeft = times[currentType];
+            totalTime = times[currentType];
+            updateDisplay();
+            playClick();
+            saveData();
+        }
+
+        timerTabs.forEach(tab => {
             tab.addEventListener('click', () => {
-                if (!isRunning) switchTab(tab.dataset.type);
+                if (!isRunning) {
+                    switchTab(tab.dataset.type);
+                }
             });
         });
 
-        elements.settingsTab.addEventListener('click', () => {
-            const active = elements.settingsContent.classList.toggle('active');
-            elements.settingsTab.classList.toggle('active', active);
+        startBtn.addEventListener('click', startTimer);
+        resetBtn.addEventListener('click', resetTimer);
+        decreaseBtn.addEventListener('click', () => {
+            decreaseBtn.classList.add('pressed');
+            adjustTime(-5);
+            setTimeout(() => decreaseBtn.classList.remove('pressed'), 100);
+        });
+        increaseBtn.addEventListener('click', () => {
+            increaseBtn.classList.add('pressed');
+            adjustTime(5);
+            setTimeout(() => increaseBtn.classList.remove('pressed'), 100);
         });
 
-        // 初期化
+        settingsTab.addEventListener('click', () => {
+            const isActive = settingsContent.classList.toggle('active');
+            settingsTab.classList.toggle('active', isActive);
+        });
+
+        resetDefaultBtn.addEventListener('click', resetToDefault);
+
+        soundCheckbox.addEventListener('change', () => {
+            isSoundEnabled = soundCheckbox.checked;
+            saveData();
+        });
+
+        volumeSlider.addEventListener('input', () => {
+            volume = parseFloat(volumeSlider.value);
+            playClick();
+            saveData();
+        });
+
+        themeCheckbox.addEventListener('change', () => {
+            document.body.classList.toggle('light');
+            updateDefaultColor();
+            saveData();
+        });
+
+        colorOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                colorOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                const color = option.dataset.color;
+                document.documentElement.style.setProperty('--theme-color', color);
+                document.documentElement.style.setProperty('--theme-hover', darkenColor(color, 0.1));
+                updateButtonTextColor(color);
+                saveData();
+            });
+        });
+
+        function updateButtonTextColor(color) {
+            const isWhite = color.toUpperCase() === '#FFFFFF';
+            const isDarkTheme = !document.body.classList.contains('light');
+            
+            buttons.forEach(btn => btn.classList.toggle('white-text', isWhite));
+            resetDefaultBtn.classList.toggle('white-text', isWhite);
+            resetDefaultBtn.classList.toggle('dark-gray', isWhite && isDarkTheme);
+            resetDefaultBtn.classList.toggle('non-white', !isWhite && !isDarkTheme);
+
+            document.body.classList.toggle('white-theme', isWhite && !isDarkTheme);
+        }
+
+        function updateDefaultColor() {
+            const isLight = document.body.classList.contains('light');
+            const currentColor = Array.from(colorOptions).find(opt => opt.classList.contains('selected'))?.dataset.color || '#FFFFFF';
+            const defaultColor = isLight ? currentColor : '#FFFFFF';
+            
+            document.documentElement.style.setProperty('--theme-color', defaultColor);
+            document.documentElement.style.setProperty('--theme-hover', darkenColor(defaultColor, 0.1));
+            updateButtonTextColor(defaultColor);
+        }
+
+        function darkenColor(color, amount) {
+            const num = parseInt(color.slice(1), 16);
+            const r = Math.max(0, Math.floor((num >> 16) * (1 - amount)));
+            const g = Math.max(0, Math.floor(((num >> 8) & 0x00FF) * (1 - amount)));
+            const b = Math.max(0, Math.floor((num & 0x0000FF) * (1 - amount)));
+            return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
+        }
+
+        function showNotification(type) {
+            if ("Notification" in window && Notification.permission === "granted") {
+                new Notification(`${type.toUpperCase()} Timer Completed`, {
+                    body: `Your ${type} timer has finished!`,
+                });
+            }
+        }
+
+        window.addEventListener('load', () => {
+            requestNotificationPermission();
+            // 初期タブの選択状態を復元
+            timerTabs.forEach(tab => {
+                if (tab.dataset.type === currentType) tab.classList.add('active');
+            });
+            updateDisplay();
+        });
+
+        // ページ離脱時に保存
+        window.addEventListener('beforeunload', saveData);
+
+        // 初期表示
         updateDisplay();
     </script>
 </body>
